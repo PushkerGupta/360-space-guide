@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360 Space Guide</title>
+    <!-- Ultra Premium Modern Tech Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Bar */
+        .site-header {
+            background: linear-gradient(90deg, #090514 0%, #130a24 50%, #0a0617 100%);
+            padding: 18px 4%;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Desktop Layout: 3 Columns for exact Center Navigation */
+        .navbar-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            align-items: center;
+        }
+
+        /* Bigger Premium Logo */
+        .logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .logo-box a {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-box img {
+            height: 52px; /* Logo ka size bada kar diya gaya hai */
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(124, 77, 255, 0.25));
+        }
+
+        /* Center Navigation Menu */
+        .nav-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 42px;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item a {
+            color: #a49fc4;
+            text-decoration: none;
+            font-size: 15.5px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            padding: 10px 4px;
+            position: relative;
+            transition: all 0.25s ease-in-out;
+            display: inline-block;
+        }
+
+        .nav-item a:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Glowing Active Tab Indicator */
+        .nav-item a.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .nav-item a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #7c4dff, #b56bff);
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(138, 77, 255, 0.8);
+        }
+
+        /* Right Spacer for Desktop Balance */
+        .desktop-spacer {
+            display: block;
+        }
+
+        /* Android / Mobile Hamburger Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 4px;
+            transition: 0.3s ease-in-out;
+        }
+
+        /* Mobile Responsive View */
+        @media screen and (max-width: 920px) {
+            .site-header {
+                padding: 14px 20px;
+            }
+
+            .navbar-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo-box img {
+                height: 44px; /* Mobile par clean aur readable fit */
+            }
+
+            .desktop-spacer {
+                display: none;
+            }
+
+            /* Android Dropdown Button visible on right */
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* Dropdown Box */
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #110a22;
+                padding: 16px 0 24px 0;
+                gap: 4px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-item a {
+                display: block;
+                padding: 13px 20px;
+                font-size: 16px;
+                letter-spacing: 0.5px;
+            }
+
+            .nav-item a:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-item a.active::after {
+                display: none;
+            }
+
+            .nav-item a.active {
+                color: #b56bff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<?php
+    $current_page = basename($_SERVER['PHP_SELF']);
+?>
+
+<header class="site-header">
+    <div class="navbar-container">
+        <!-- 1. Left Corner Logo -->
+        <div class="logo-box">
+            <a href="index.php">
+                <img src="logo.png" alt="360 Space Guide Logo">
+            </a>
+        </div>
+
+        <!-- 2. Centered Navigation Menu -->
+        <div class="nav-wrapper">
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.php" class="<?php echo ($current_page == 'index.php' || $current_page == '') ? 'active' : ''; ?>">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="properties.php" class="<?php echo ($current_page == 'properties.php') ? 'active' : ''; ?>">Properties</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.php" class="<?php echo ($current_page == 'about.php') ? 'active' : ''; ?>">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.php" class="<?php echo ($current_page == 'contact.php') ? 'active' : ''; ?>">Contact</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 3. Right Corner: Mobile toggle button / Desktop spacer -->
+        <div class="desktop-spacer"></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('show');
+        }
+    });
+</script>
